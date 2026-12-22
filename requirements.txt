@@ -1,4 +1,4 @@
-mcp[cli]>=1.28
-yfinance>=1.5
+mcp[cli]==1.28.1
+yfinance==1.7.0
 httpx>=0.28
 uvicorn>=0.30

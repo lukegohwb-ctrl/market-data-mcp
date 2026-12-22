@@ -27,6 +27,15 @@ Configuration (all via environment variables)
 Run:
     pip install -r requirements.txt
     python server.py            # -> http://localhost:8000/mcp
+
+Why this stays in Python (decided 2026-12-22)
+---------------------------------------------
+It works, and a Go rewrite would not make prices more reliable: it would call
+Yahoo from the same Render address. The "Too Many Requests" errors came from
+yfinance giving up on a ticker when Yahoo refused its "crumb" (a small access
+token that prices do not need). yfinance 1.7.0 carries on without the crumb, so
+keep yfinance at 1.7.0 or later, and pinned. mcp is pinned because 2.x is a new
+major version that has not been tested with this server.
 """
 
 import os
